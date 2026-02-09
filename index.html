@@ -1,0 +1,1458 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Seamless Web3: The Future of Restaurant Loyalty &amp; Operations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B7355',
+                        secondary: '#D4C4A8',
+                        accent: '#E8DDD4',
+                        dark: '#2C1810',
+                        light: '#FEFCFA'
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .mermaid-container {
+            display: flex;
+            justify-content: center;
+            min-height: 300px;
+            max-height: 800px;
+            background: #ffffff;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .mermaid-container {
+                padding: 15px;
+            }
+        }
+
+        .mermaid-container .mermaid {
+            width: 100%;
+            max-width: 100%;
+            height: 100%;
+            cursor: grab;
+            transition: transform 0.3s ease;
+            transform-origin: center center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            touch-action: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .mermaid-container .mermaid svg {
+            max-width: 100%;
+            height: 100%;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .mermaid-container .mermaid:active {
+            cursor: grabbing;
+        }
+
+        .mermaid-container.zoomed .mermaid {
+            height: 100%;
+            width: 100%;
+            cursor: grab;
+        }
+
+        .mermaid-controls {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .mermaid-control-btn {
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #374151;
+            font-size: 14px;
+            min-width: 36px;
+            height: 36px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mermaid-control-btn:hover {
+            background: #f8fafc;
+            border-color: #3b82f6;
+            color: #3b82f6;
+            transform: translateY(-1px);
+        }
+
+        .mermaid-control-btn:active {
+            transform: scale(0.95);
+        }
+
+        @media (max-width: 1024px) {
+            .mermaid-control-btn:not(.reset-zoom) {
+                display: none;
+            }
+            .mermaid-controls {
+                top: auto;
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+    </style>
+  <base target="_blank">
+</head>
+
+  <body class="bg-light font-sans text-dark overflow-x-hidden">
+    <!-- Fixed Table of Contents -->
+    <nav id="toc" class="fixed left-0 top-0 h-screen w-64 bg-white shadow-xl z-50 overflow-y-auto border-r border-accent hidden md:block">
+      <div class="p-6">
+        <h3 class="font-serif font-bold text-lg mb-4 text-primary">Contents</h3>
+        <ul class="space-y-3 text-sm">
+          <li>
+            <a href="#hero" class="block hover:text-primary transition-colors">Executive Summary</a>
+          </li>
+          <li>
+            <a href="#problem" class="block hover:text-primary transition-colors">The Problem</a>
+          </li>
+          <li>
+            <a href="#solution" class="block hover:text-primary transition-colors">Our Solution</a>
+          </li>
+          <li>
+            <a href="#architecture" class="block hover:text-primary transition-colors">Platform Architecture</a>
+          </li>
+          <li>
+            <a href="#tokenomics" class="block hover:text-primary transition-colors">Token Economics</a>
+          </li>
+          <li>
+            <a href="#revenue" class="block hover:text-primary transition-colors">Revenue Model</a>
+          </li>
+          <li>
+            <a href="#stakeholders" class="block hover:text-primary transition-colors">Stakeholder Value</a>
+          </li>
+          <li>
+            <a href="#roadmap" class="block hover:text-primary transition-colors">Timeline</a>
+          </li>
+          <li>
+            <a href="#financials" class="block hover:text-primary transition-colors">Financial Projections</a>
+          </li>
+          <li>
+            <a href="#conclusion" class="block hover:text-primary transition-colors">Next Steps</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Mobile TOC Toggle -->
+    <button id="toc-toggle" class="fixed top-4 left-4 z-50 md:hidden bg-primary text-white p-3 rounded-full shadow-lg">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Main Content -->
+    <div class="ml-0 md:ml-64">
+      <!-- Hero Section -->
+      <section id="hero" class="bg-gradient-to-br from-primary to-dark text-white">
+        <div class="container mx-auto px-4 sm:px-6 md:px-8 py-16">
+          <!-- Bento Grid Layout -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+            <!-- Main Title Card -->
+            <div class="lg:col-span-2 bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                <span class="italic">Seamless</span>
+                <br/>
+                Web3 Restaurant
+                <br/>
+                <span class="text-secondary">Ecosystem</span>
+              </h1>
+              <p class="text-lg sm:text-xl text-white/90 mb-8 leading-relaxed">
+                Transforming restaurant operations with AI-powered services,
+                blockchain loyalty rewards, and seamless customer experiences
+              </p>
+              <div class="flex flex-col sm:flex-row gap-4">
+                <button class="bg-secondary text-dark px-8 py-3 rounded-lg font-semibold hover:bg-white transition-colors">
+                  Get Started
+                </button>
+                <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-dark transition-colors">
+                  View Demo
+                </button>
+              </div>
+            </div>
+
+            <!-- Key Metrics Cards -->
+            <div class="space-y-6">
+              <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+                <div class="text-3xl font-bold mb-2">$2.8B</div>
+                <div class="text-white/80">Total Addressable Market</div>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+                <div class="text-3xl font-bold mb-2">81%</div>
+                <div class="text-white/80">Gross Profit Margin</div>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+                <div class="text-3xl font-bold mb-2">350+</div>
+                <div class="text-white/80">Restaurants by Year 3</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Element -->
+          <div class="relative">
+            <img src="https://kimi-web-img.moonshot.cn/img/loyaltyplant.com/b9eb9e24d3f27e5aa2e3dd316c75ff4f9950f729.png" alt="Smartphone displaying restaurant loyalty rewards app interface" class="w-full h-64 object-cover rounded-2xl opacity-80" size="medium" aspect="wide" style="photo" query="restaurant loyalty app interface" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/50 to-transparent rounded-2xl"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Problem Statement -->
+      <section id="problem" class="py-16 bg-white">
+        <div class="container mx-auto px-8">
+          <div class="max-w-4xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-center mb-12">The $200B Restaurant Problem</h2>
+
+            <div class="grid md:grid-cols-2 gap-12 mb-16">
+              <div>
+                <h3 class="font-serif text-2xl font-bold mb-6 text-primary">For Restaurants</h3>
+                <ul class="space-y-4 text-gray-700">
+                  <li class="flex items-start">
+                    <i class="fas fa-phone-slash text-red-500 mt-1 mr-3"></i>
+                    <span>30-40% of phone calls go unanswered during peak hours</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-percentage text-red-500 mt-1 mr-3"></i>
+                    <span>25-30% delivery platform fees erode profit margins</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-users text-red-500 mt-1 mr-3"></i>
+                    <span>Loyalty programs with &lt;5% redemption rates</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-clock text-red-500 mt-1 mr-3"></i>
+                    <span>Staff training costs averaging $2,000 per employee</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 class="font-serif text-2xl font-bold mb-6 text-primary">For Customers</h3>
+                <ul class="space-y-4 text-gray-700">
+                  <li class="flex items-start">
+                    <i class="fas fa-phone text-orange-500 mt-1 mr-3"></i>
+                    <span>Frustrating reservation experiences with long hold times</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-gift text-orange-500 mt-1 mr-3"></i>
+                    <span>Fragmented loyalty points across multiple platforms</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-qrcode text-orange-500 mt-1 mr-3"></i>
+                    <span>Poor pick-up coordination and order accuracy</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-dollar-sign text-orange-500 mt-1 mr-3"></i>
+                    <span>Limited payment flexibility and cashback opportunities</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Market Size Visualization -->
+            <div class="bg-accent/30 rounded-2xl p-8">
+              <h3 class="font-serif text-xl font-bold mb-6 text-center">Total Addressable Market</h3>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+                <div class="border-r border-primary/30">
+                  <div class="text-2xl font-bold text-primary">$303B</div>
+                  <div class="text-sm text-gray-600">Global F&amp;B Spend</div>
+                </div>
+                <div class="border-r border-primary/30">
+                  <div class="text-2xl font-bold text-primary">35%</div>
+                  <div class="text-sm text-gray-600">Tech Penetration</div>
+                </div>
+                <div class="border-r border-primary/30">
+                  <div class="text-2xl font-bold text-primary">2%</div>
+                  <div class="text-sm text-gray-600">Market Share Target</div>
+                </div>
+                <div>
+                  <div class="text-2xl font-bold text-primary">$2.8B</div>
+                  <div class="text-sm text-gray-600">Our Serviceable Market</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Solution Overview -->
+      <section id="solution" class="py-16 bg-accent/20">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-center mb-12">The Seamless Ecosystem</h2>
+
+            <!-- Platform Architecture Diagram -->
+            <div id="architecture" class="bg-white rounded-2xl p-8 shadow-lg mb-16">
+              <h3 class="font-serif text-2xl font-bold text-center mb-8">Platform Architecture</h3>
+              <div class="mermaid-container">
+                <div class="mermaid-controls">
+                  <button class="mermaid-control-btn zoom-in" title="放大">
+                    <i class="fas fa-search-plus"></i>
+                  </button>
+                  <button class="mermaid-control-btn zoom-out" title="缩小">
+                    <i class="fas fa-search-minus"></i>
+                  </button>
+                  <button class="mermaid-control-btn reset-zoom" title="重置">
+                    <i class="fas fa-expand-arrows-alt"></i>
+                  </button>
+                  <button class="mermaid-control-btn fullscreen" title="全屏查看">
+                    <i class="fas fa-expand"></i>
+                  </button>
+                </div>
+                <div class="mermaid">
+                  graph TB
+                  A[&#34;Customer&#34;] --&gt; B[&#34;AI Receptionist&#34;]
+                  A --&gt; C[&#34;Mobile App&#34;]
+                  A --&gt; D[&#34;QR Pick-up System&#34;]
+
+                  B --&gt; E[&#34;Twilio Integration&#34;]
+                  C --&gt; F[&#34;Polygon Blockchain&#34;]
+                  D --&gt; G[&#34;Order Management&#34;]
+
+                  E --&gt; H[&#34;Restaurant Dashboard&#34;]
+                  F --&gt; I[&#34;Token Exchange&#34;]
+                  G --&gt; H
+
+                  H --&gt; J[&#34;Menu Management&#34;]
+                  H --&gt; K[&#34;Inventory Tracking&#34;]
+                  H --&gt; L[&#34;Staff Coordination&#34;]
+
+                  I --&gt; M[&#34;$Seamless Token&#34;]
+                  I --&gt; N[&#34;Restaurant Tokens&#34;]
+
+                  style A fill:#8B7355,color:#fff
+                  style H fill:#D4C4A8,color:#2C1810
+                  style F fill:#2C1810,color:#fff
+                  style M fill:#E8DDD4,color:#2C1810
+                  style N fill:#E8DDD4,color:#2C1810
+                </div>
+              </div>
+            </div>
+
+            <!-- Core Features Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+              <div class="bg-white rounded-xl p-6 shadow-lg">
+                <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-robot text-white text-xl"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-3">AI Receptionist</h3>
+                <p class="text-gray-600">24/7 voice AI handles reservations, modifications, and customer inquiries with multi-language support</p>
+                <div class="mt-4 text-sm text-primary font-semibold">$0.10 per call • 1,000+ concurrent calls</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-lg">
+                <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-coins text-white text-xl"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-3">Tokenized Loyalty</h3>
+                <p class="text-gray-600">Blockchain-based rewards with 5-15% cashback, convertible to tradable restaurant tokens</p>
+                <div class="mt-4 text-sm text-primary font-semibold">60-day expiry • Wallet-to-wallet transfers</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-lg">
+                <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-qrcode text-white text-xl"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-3">Smart Pick-up</h3>
+                <p class="text-gray-600">Live order tracking with rotating QR codes for secure, contactless collection</p>
+                <div class="mt-4 text-sm text-primary font-semibold">Real-time ETA • Fraud protection</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-lg">
+                <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-exchange-alt text-white text-xl"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-3">Token Exchange</h3>
+                <p class="text-gray-600">Seamless swapping between restaurant tokens with market-driven rates and liquidity</p>
+                <div class="mt-4 text-sm text-primary font-semibold">0.5% swap fee • Cross-venue compatibility</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-lg">
+                <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-handshake text-white text-xl"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-3">Partner NFTs</h3>
+                <p class="text-gray-600">Limited-edition revenue-share passes with 2% lifetime referral commissions</p>
+                <div class="mt-4 text-sm text-primary font-semibold">100 per venue • Tradeable on marketplace</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-lg">
+                <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-chart-line text-white text-xl"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-3">Analytics Dashboard</h3>
+                <p class="text-gray-600">Real-time insights on sales, inventory, customer behavior, and token economics</p>
+                <div class="mt-4 text-sm text-primary font-semibold">Predictive analytics • API integration</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Token Economics -->
+      <section id="tokenomics" class="py-16 bg-white">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-center mb-12">Token Economics</h2>
+
+            <div class="grid lg:grid-cols-2 gap-12 mb-16">
+              <div>
+                <h3 class="font-serif text-2xl font-bold mb-6 text-primary">$Seamless Token</h3>
+                <div class="space-y-4">
+                  <div class="flex justify-between items-center p-4 bg-accent/20 rounded-lg">
+                    <span class="font-semibold">Total Supply</span>
+                    <span class="text-primary font-bold">1,000,000,000</span>
+                  </div>
+                  <div class="flex justify-between items-center p-4 bg-accent/20 rounded-lg">
+                    <span class="font-semibold">Initial Distribution</span>
+                    <span class="text-primary font-bold">Community: 60%</span>
+                  </div>
+                  <div class="flex justify-between items-center p-4 bg-accent/20 rounded-lg">
+                    <span class="font-semibold">Emission Schedule</span>
+                    <span class="text-primary font-bold">10 Years</span>
+                  </div>
+                  <div class="flex justify-between items-center p-4 bg-accent/20 rounded-lg">
+                    <span class="font-semibold">Staking APY</span>
+                    <span class="text-primary font-bold">15%</span>
+                  </div>
+                  <div class="flex justify-between items-center p-4 bg-accent/20 rounded-lg">
+                    <span class="font-semibold">Platform Fee Burns</span>
+                    <span class="text-primary font-bold">0.5-2%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="font-serif text-2xl font-bold mb-6 text-primary">Restaurant Tokens</h3>
+                <div class="space-y-4">
+                  <div class="p-4 bg-accent/20 rounded-lg">
+                    <div class="font-semibold mb-2">Loyalty Rewards</div>
+                    <div class="text-sm text-gray-600">5-15% cashback on purchases, convertible to stable tokens</div>
+                  </div>
+                  <div class="p-4 bg-accent/20 rounded-lg">
+                    <div class="font-semibold mb-2">Referral Commissions</div>
+                    <div class="text-sm text-gray-600">2% lifetime earnings on referred customer spending</div>
+                  </div>
+                  <div class="p-4 bg-accent/20 rounded-lg">
+                    <div class="font-semibold mb-2">Expiration &amp; Conversion</div>
+                    <div class="text-sm text-gray-600">60-90 day expiry, convertible to $Seamless with 20% bonus</div>
+                  </div>
+                  <div class="p-4 bg-accent/20 rounded-lg">
+                    <div class="font-semibold mb-2">Cross-Venge Usage</div>
+                    <div class="text-sm text-gray-600">Trade between restaurant tokens via exchange platform</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Value Flow Diagram -->
+            <div class="bg-accent/20 rounded-2xl p-8">
+              <h3 class="font-serif text-xl font-bold text-center mb-8">Token Value Flow</h3>
+              <div class="flex justify-center">
+                <img src="https://kimi-web-img.moonshot.cn/img/i0.wp.com/4cdec7dbc5916c1c3a94b6a1eaee08332bde5758.png" alt="Abstract blockchain token flow diagram" class="w-full max-w-2xl" size="medium" aspect="wide" query="blockchain token flow" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Revenue Model -->
+      <section id="revenue" class="py-16 bg-accent/20">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-center mb-12">Revenue Model</h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+              <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-percentage text-white text-2xl"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold mb-2">Platform Fee</h3>
+                <div class="text-3xl font-bold text-primary mb-2">5%</div>
+                <p class="text-sm text-gray-600">On all transactions</p>
+                <div class="mt-4 text-xs text-gray-500">vs 25-30% competitors</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-exchange-alt text-white text-2xl"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold mb-2">Token Swap</h3>
+                <div class="text-3xl font-bold text-primary mb-2">0.5%</div>
+                <p class="text-sm text-gray-600">FX spread on conversion</p>
+                <div class="mt-4 text-xs text-gray-500">High volume, zero COGS</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-phone text-white text-2xl"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold mb-2">AI Calls</h3>
+                <div class="text-3xl font-bold text-primary mb-2">$0.10</div>
+                <p class="text-sm text-gray-600">Per successful call</p>
+                <div class="mt-4 text-xs text-gray-500">80% gross margin</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-star text-white text-2xl"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold mb-2">NFT Marketplace</h3>
+                <div class="text-3xl font-bold text-primary mb-2">5%</div>
+                <p class="text-sm text-gray-600">Secondary trading fee</p>
+                <div class="mt-4 text-xs text-gray-500">Pure software tax</div>
+              </div>
+            </div>
+
+            <!-- Revenue Projections Summary -->
+            <div class="bg-white rounded-2xl p-8 shadow-lg">
+              <h3 class="font-serif text-2xl font-bold text-center mb-8">Three-Year Revenue Summary (HK + SG)</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="text-center border-r border-gray-200">
+                  <div class="text-3xl font-bold text-primary mb-2">$490K</div>
+                  <div class="text-lg font-semibold mb-1">Year 1</div>
+                  <div class="text-sm text-gray-600">30 restaurants</div>
+                  <div class="text-sm text-gray-500">71% gross margin</div>
+                </div>
+                <div class="text-center border-r border-gray-200">
+                  <div class="text-3xl font-bold text-primary mb-2">$2.4M</div>
+                  <div class="text-lg font-semibold mb-1">Year 2</div>
+                  <div class="text-sm text-gray-600">150 restaurants</div>
+                  <div class="text-sm text-gray-500">79% gross margin</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-primary mb-2">$5.7M</div>
+                  <div class="text-lg font-semibold mb-1">Year 3</div>
+                  <div class="text-sm text-gray-600">350 restaurants</div>
+                  <div class="text-sm text-gray-500">81% gross margin</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stakeholder Value -->
+      <section id="stakeholders" class="py-16 bg-white">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-center mb-12">Value for Every Stakeholder</h2>
+
+            <!-- Three Column Layout -->
+            <div class="grid lg:grid-cols-3 gap-12">
+              <!-- Restaurant Owners -->
+              <div class="bg-accent/20 rounded-2xl p-8">
+                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                  <i class="fas fa-store text-white text-2xl"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-center mb-6">Restaurant Owners</h3>
+
+                <div class="space-y-4">
+                  <div class="flex items-start">
+                    <i class="fas fa-chart-line text-green-500 mt-1 mr-3"></i>
+                    <div>
+                      <div class="font-semibold">Revenue Optimization</div>
+                      <div class="text-sm text-gray-600">Save $5,500+ monthly vs delivery platforms</div>
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <i class="fas fa-phone text-green-500 mt-1 mr-3"></i>
+                    <div>
+                      <div class="font-semibold">Zero Missed Calls</div>
+                      <div class="text-sm text-gray-600">AI handles unlimited concurrent calls 24/7</div>
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <i class="fas fa-users text-green-500 mt-1 mr-3"></i>
+                    <div>
+                      <div class="font-semibold">Customer Retention</div>
+                      <div class="text-sm text-gray-600">Token rewards drive 30%+ repeat visits</div>
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <i class="fas fa-cogs text-green-500 mt-1 mr-3"></i>
+                    <div>
+                      <div class="font-semibold">Operational Efficiency</div>
+                      <div class="text-sm text-gray-600">Real-time inventory and order management</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-8 p-4 bg-white rounded-lg">
+                  <div class="text-center">
+                    <div class="text-2xl font-bold text-primary">$66K</div>
+                    <div class="text-sm text-gray-600">Annual savings per restaurant</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Customers -->
+              <div class="bg-accent/20 rounded-2xl p-8">
+                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                  <i class="fas fa-user text-white text-2xl"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-center mb-6">Customers</h3>
+
+                <div class="space-y-4">
+                  <div class="flex items-start">
+                    <i class="fas fa-gift text-blue-500 mt-1 mr-3"></i>
+                    <div>
+                      <div class="font-semibold">Enhanced Rewards</div>
+                      <div class="text-sm text-gray-600">5-15% cashback + 20% token conversion bonus</div>
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <i class="fas fa-clock text-blue-500 mt-1 mr-3"></i>
+                    <div>
+                      <div class="font-semibold">Instant Service</div>
+                      <div class="text-sm text-gray-600">AI booking with &lt;30s response times</div>
+                      </div>
+                    </div>
+                    <div class="flex items-start">
+                      <i class="fas fa-exchange-alt text-blue-500 mt-1 mr-3"></i>
+                      <div>
+                        <div class="font-semibold">Flexible Usage</div>
+                        <div class="text-sm text-gray-600">Trade tokens between restaurants seamlessly</div>
+                      </div>
+                    </div>
+                    <div class="flex items-start">
+                      <i class="fas fa-shield-alt text-blue-500 mt-1 mr-3"></i>
+                      <div>
+                        <div class="font-semibold">Risk Protection</div>
+                        <div class="text-sm text-gray-600">Custodial wallet with fiat off-ramp options</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mt-8 p-4 bg-white rounded-lg">
+                    <div class="text-center">
+                      <div class="text-2xl font-bold text-primary">25%</div>
+                      <div class="text-sm text-gray-600">Average savings vs competitors</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Employees/Partners -->
+                <div class="bg-accent/20 rounded-2xl p-8">
+                  <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-handshake text-white text-2xl"></i>
+                  </div>
+                  <h3 class="font-serif text-2xl font-bold text-center mb-6">Employees &amp; Partners</h3>
+
+                  <div class="space-y-4">
+                    <div class="flex items-start">
+                      <i class="fas fa-coins text-purple-500 mt-1 mr-3"></i>
+                      <div>
+                        <div class="font-semibold">Performance Rewards</div>
+                        <div class="text-sm text-gray-600">Token bonuses for excellent service reviews</div>
+                      </div>
+                    </div>
+                    <div class="flex items-start">
+                      <i class="fas fa-chart-line text-purple-500 mt-1 mr-3"></i>
+                      <div>
+                        <div class="font-semibold">Revenue Sharing</div>
+                        <div class="text-sm text-gray-600">2% lifetime commissions on referrals</div>
+                      </div>
+                    </div>
+                    <div class="flex items-start">
+                      <i class="fas fa-id-card text-purple-500 mt-1 mr-3"></i>
+                      <div>
+                        <div class="font-semibold">Professional NFTs</div>
+                        <div class="text-sm text-gray-600">Skill badges and partner passes with real value</div>
+                      </div>
+                    </div>
+                    <div class="flex items-start">
+                      <i class="fas fa-graduation-cap text-purple-500 mt-1 mr-3"></i>
+                      <div>
+                        <div class="font-semibold">Career Development</div>
+                        <div class="text-sm text-gray-600">On-chain credentials and training rewards</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mt-8 p-4 bg-white rounded-lg">
+                    <div class="text-center">
+                      <div class="text-2xl font-bold text-primary">$2,400+</div>
+                      <div class="text-sm text-gray-600">Annual passive income potential</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+      </section>
+
+      <!-- Roadmap -->
+      <section id="roadmap" class="py-16 bg-accent/20">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-center mb-12">Development Timeline</h2>
+
+            <div class="relative">
+              <!-- Timeline Line -->
+              <div class="hidden md:block absolute left-1/2 transform -translate-x-0.5 h-full w-1 bg-primary"></div>
+
+              <!-- Timeline Items -->
+              <div class="space-y-16">
+                <!-- Q1 2025 -->
+                <div class="relative md:flex md:items-center">
+                  <div class="md:flex-1 md:pr-8 md:text-right mb-6 md:mb-0">
+                    <h3 class="font-serif text-xl font-bold mb-2">Q1 2025</h3>
+                    <div class="bg-white rounded-lg p-6 shadow-lg">
+                      <h4 class="font-semibold mb-3">Platform Foundation</h4>
+                      <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• AI Receptionist MVP</li>
+                        <li>• Polygon token contracts</li>
+                        <li>• Basic restaurant dashboard</li>
+                        <li>• HK + SG market entry</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="w-4 h-4 bg-primary rounded-full relative z-10 mx-auto md:mx-0 mb-6 md:mb-0"></div>
+                  <div class="md:flex-1 md:pl-8"></div>
+                </div>
+
+                <!-- Q2 2025 -->
+                <div class="relative md:flex md:items-center">
+                  <div class="md:flex-1 md:pr-8"></div>
+                  <div class="w-4 h-4 bg-primary rounded-full relative z-10 mx-auto md:mx-0 mb-6 md:mb-0"></div>
+                  <div class="md:flex-1 md:pl-8 mt-6 md:mt-0">
+                    <h3 class="font-serif text-xl font-bold mb-2">Q2 2025</h3>
+                    <div class="bg-white rounded-lg p-6 shadow-lg">
+                      <h4 class="font-semibold mb-3">Customer Features</h4>
+                      <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Mobile app launch</li>
+                        <li>• QR pick-up system</li>
+                        <li>• Token rewards live</li>
+                        <li>• First 30 restaurants</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Q3 2025 -->
+                <div class="relative md:flex md:items-center">
+                  <div class="md:flex-1 md:pr-8 md:text-right mb-6 md:mb-0">
+                    <h3 class="font-serif text-xl font-bold mb-2">Q3 2025</h3>
+                    <div class="bg-white rounded-lg p-6 shadow-lg">
+                      <h4 class="font-semibold mb-3">Advanced Features</h4>
+                      <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• NFT partner passes</li>
+                        <li>• Token exchange live</li>
+                        <li>• Menu management</li>
+                        <li>• 150+ restaurants</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="w-4 h-4 bg-primary rounded-full relative z-10 mx-auto md:mx-0 mb-6 md:mb-0"></div>
+                  <div class="md:flex-1 md:pl-8"></div>
+                </div>
+
+                <!-- Q4 2025+ -->
+                <div class="relative md:flex md:items-center">
+                  <div class="md:flex-1 md:pr-8"></div>
+                  <div class="w-4 h-4 bg-primary rounded-full relative z-10 mx-auto md:mx-0 mb-6 md:mb-0"></div>
+                  <div class="md:flex-1 md:pl-8 mt-6 md:mt-0">
+                    <h3 class="font-serif text-xl font-bold mb-2">Q4 2025+</h3>
+                    <div class="bg-white rounded-lg p-6 shadow-lg">
+                      <h4 class="font-semibold mb-3">Scale &amp; Expansion</h4>
+                      <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• API integration platform</li>
+                        <li>• Chef marketplace</li>
+                        <li>• New city launches</li>
+                        <li>• 350+ restaurants</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Financial Projections -->
+      <section id="financials" class="py-16 bg-white">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-center mb-12">Financial Projections</h2>
+
+            <!-- Key Metrics -->
+            <div class="grid md:grid-cols-4 gap-6 mb-16">
+              <div class="bg-accent/20 rounded-xl p-6 text-center">
+                <div class="text-3xl font-bold text-primary mb-2">$4.6M</div>
+                <div class="text-lg font-semibold">Year 3 Profit</div>
+                <div class="text-sm text-gray-600">81% gross margin</div>
+              </div>
+              <div class="bg-accent/20 rounded-xl p-6 text-center">
+                <div class="text-3xl font-bold text-primary mb-2">350</div>
+                <div class="text-lg font-semibold">Restaurants</div>
+                <div class="text-sm text-gray-600">Across HK + SG</div>
+              </div>
+              <div class="bg-accent/20 rounded-xl p-6 text-center">
+                <div class="text-3xl font-bold text-primary mb-2">$105M</div>
+                <div class="text-lg font-semibold">Annual TPV</div>
+                <div class="text-sm text-gray-600">By Year 3</div>
+              </div>
+              <div class="bg-accent/20 rounded-xl p-6 text-center">
+                <div class="text-3xl font-bold text-primary mb-2">25%</div>
+                <div class="text-lg font-semibold">Success Chance</div>
+                <div class="text-sm text-gray-600">Risk-adjusted</div>
+              </div>
+            </div>
+
+            <!-- Detailed Breakdown -->
+            <div class="grid lg:grid-cols-2 gap-8">
+              <div class="bg-accent/20 rounded-2xl p-8">
+                <h3 class="font-serif text-xl font-bold mb-6">Revenue Breakdown (Year 3)</h3>
+                <div class="space-y-4">
+                  <div class="flex justify-between items-center p-3 bg-white rounded-lg">
+                    <span>Platform Fees (5%)</span>
+                    <span class="font-bold text-primary">$5.25M</span>
+                  </div>
+                  <div class="flex justify-between items-center p-3 bg-white rounded-lg">
+                    <span>Token Swap Spread (0.5%)</span>
+                    <span class="font-bold text-primary">$0.32M</span>
+                  </div>
+                  <div class="flex justify-between items-center p-3 bg-white rounded-lg">
+                    <span>NFT Marketplace (1%)</span>
+                    <span class="font-bold text-primary">$0.11M</span>
+                  </div>
+                  <div class="flex justify-between items-center p-3 bg-white rounded-lg">
+                    <span>AI Call Revenue</span>
+                    <span class="font-bold text-primary">$0.18M</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-accent/20 rounded-2xl p-8">
+                <h3 class="font-serif text-xl font-bold mb-6">Cost Structure (Year 3)</h3>
+                <div class="space-y-4">
+                  <div class="flex justify-between items-center p-3 bg-white rounded-lg">
+                    <span>Payment Processing</span>
+                    <span class="font-bold text-red-500">$0.95M</span>
+                  </div>
+                  <div class="flex justify-between items-center p-3 bg-white rounded-lg">
+                    <span>Infrastructure</span>
+                    <span class="font-bold text-red-500">$0.15M</span>
+                  </div>
+                  <div class="flex justify-between items-center p-3 bg-white rounded-lg">
+                    <span>Operating Expenses</span>
+                    <span class="font-bold text-red-500">$3.6M</span>
+                  </div>
+                  <div class="flex justify-between items-center p-3 bg-white rounded-lg border-2 border-primary">
+                    <span class="font-bold">Net Profit</span>
+                    <span class="font-bold text-primary">$0.98M</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Conclusion &amp; CTA -->
+      <section id="conclusion" class="py-16 bg-gradient-to-br from-primary to-dark text-white">
+        <div class="container mx-auto px-8">
+          <div class="max-w-4xl mx-auto text-center">
+            <h2 class="font-serif text-4xl font-bold mb-8">The Future of Restaurant Loyalty Starts Here</h2>
+
+            <p class="text-xl mb-12 text-white/90 leading-relaxed">
+              Seamless Web3 represents a paradigm shift in restaurant operations and customer engagement.
+              By combining AI efficiency with blockchain-powered loyalty, we&#39;re creating a sustainable
+              ecosystem where every stakeholder wins.
+            </p>
+
+            <!-- Key Advantages -->
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+              <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+                <i class="fas fa-rocket text-3xl mb-4"></i>
+                <h3 class="font-serif text-xl font-bold mb-3">Immediate ROI</h3>
+                <p class="text-white/80">Restaurants save $66K+ annually while customers earn 25% more rewards</p>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+                <i class="fas fa-sync-alt text-3xl mb-4"></i>
+                <h3 class="font-serif text-xl font-bold mb-3">Sustainable Growth</h3>
+                <p class="text-white/80">Token economics create viral loops with zero customer acquisition costs</p>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+                <i class="fas fa-shield-alt text-3xl mb-4"></i>
+                <h3 class="font-serif text-xl font-bold mb-3">Risk Mitigation</h3>
+                <p class="text-white/80">Custodial protection with regulatory-compliant token structures</p>
+              </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 mb-8">
+              <h3 class="font-serif text-2xl font-bold mb-4">Ready to Transform Your Restaurant?</h3>
+              <p class="text-white/90 mb-6">Join 30 pioneering restaurants in Hong Kong and Singapore</p>
+
+              <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-secondary text-dark px-8 py-4 rounded-lg font-semibold hover:bg-white transition-colors">
+                  Schedule Demo
+                </button>
+                <button class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-dark transition-colors">
+                  Download Whitepaper
+                </button>
+              </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="text-white/80 space-y-2">
+              <div>Contact: hello@seamlessweb3.com</div>
+              <div>Follow us: @SeamlessWeb3</div>
+              <div class="text-sm mt-4">Early adopter program ends Q1 2025</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8">
+              <div>
+                <h3 class="font-serif text-xl font-bold mb-4">Seamless Web3</h3>
+                <p class="text-gray-400 text-sm">Transforming restaurant operations with AI and blockchain technology.</p>
+              </div>
+              <div>
+                <h4 class="font-semibold mb-4">Product</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                  <li>
+                    <a href="#" class="hover:text-white transition-colors">AI Receptionist</a>
+                  </li>
+                  <li>
+                    <a href="#" class="hover:text-white transition-colors">Token Rewards</a>
+                  </li>
+                  <li>
+                    <a href="#" class="hover:text-white transition-colors">QR Pick-up</a>
+                  </li>
+                  <li>
+                    <a href="#" class="hover:text-white transition-colors">NFT Partnership</a>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="font-semibold mb-4">Support</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                  <li>
+                    <a href="#" class="hover:text-white transition-colors">Documentation</a>
+                  </li>
+                  <li>
+                    <a href="#" class="hover:text-white transition-colors">API Reference</a>
+                  </li>
+                  <li>
+                    <a href="#" class="hover:text-white transition-colors">Help Center</a>
+                  </li>
+                  <li>
+                    <a href="#" class="hover:text-white transition-colors">Contact Us</a>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="font-semibold mb-4">Company</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                  <li>
+                    <a href="#" class="hover:text-white transition-colors">About</a>
+                  </li>
+                  <li>
+                    <a href="#" class="hover:text-white transition-colors">Careers</a>
+                  </li>
+                  <li>
+                    <a href="#" class="hover:text-white transition-colors">Privacy</a>
+                  </li>
+                  <li>
+                    <a href="#" class="hover:text-white transition-colors">Terms</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400 text-sm">
+              <p>© 2025 Seamless Web3. All rights reserved.</p>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <style>
+        /* Mermaid Chart Styling */
+        .mermaid .node rect,
+        .mermaid .node circle,
+        .mermaid .node ellipse,
+        .mermaid .node polygon {
+            stroke-width: 2px;
+        }
+        
+        .mermaid .node .label {
+            color: #2C1810;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+        }
+        
+        .mermaid .edgePath .path {
+            stroke: #8B7355;
+            stroke-width: 2px;
+        }
+        
+        .mermaid .edgeLabel {
+            background-color: #FEFCFA;
+            color: #2C1810;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Responsive fixes */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            .font-serif.text-4xl {
+                font-size: 2rem;
+            }
+            
+            .font-serif.text-5xl {
+                font-size: 2.5rem;
+            }
+            
+            .font-serif.text-6xl {
+                font-size: 3rem;
+            }
+            
+            /* Hide TOC on mobile */
+            #toc {
+                display: none;
+            }
+            
+            /* Full width content on mobile */
+            .ml-64 {
+                margin-left: 0;
+            }
+            
+            /* Adjust bento grid */
+            .grid.grid-cols-1.lg\:grid-cols-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .lg\:col-span-2 {
+                grid-column: auto;
+            }
+            
+            /* Single column for key metrics */
+            .grid.grid-cols-2.lg\:grid-cols-4 {
+                grid-template-columns: 1fr;
+            }
+            
+            .grid.grid-cols-4 {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Single column for revenue grid */
+            .grid.md\:grid-cols-2.lg\:grid-cols-4 {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Single column for stakeholder grid */
+            .grid.lg\:grid-cols-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Single column for breakdown grid */
+            .grid.lg\:grid-cols-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Single column for key metrics breakdown */
+            .grid.md\:grid-cols-4 {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Single column for problem grid */
+            .grid.md\:grid-cols-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <script>
+        // Initialize Mermaid
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#8B7355',
+                primaryTextColor: '#2C1810',
+                primaryBorderColor: '#8B7355',
+                lineColor: '#8B7355',
+                secondaryColor: '#D4C4A8',
+                tertiaryColor: '#E8DDD4',
+                background: '#FEFCFA',
+                mainBkg: '#FEFCFA',
+                secondBkg: '#D4C4A8',
+                tertiaryColor: '#E8DDD4'
+            },
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+
+        // Initialize Mermaid Controls for zoom and pan
+        function initializeMermaidControls() {
+            const containers = document.querySelectorAll('.mermaid-container');
+
+            containers.forEach(container => {
+            const mermaidElement = container.querySelector('.mermaid');
+            let scale = 1;
+            let isDragging = false;
+            let startX, startY, translateX = 0, translateY = 0;
+
+            // 触摸相关状态
+            let isTouch = false;
+            let touchStartTime = 0;
+            let initialDistance = 0;
+            let initialScale = 1;
+            let isPinching = false;
+
+            // Zoom controls
+            const zoomInBtn = container.querySelector('.zoom-in');
+            const zoomOutBtn = container.querySelector('.zoom-out');
+            const resetBtn = container.querySelector('.reset-zoom');
+            const fullscreenBtn = container.querySelector('.fullscreen');
+
+            function updateTransform() {
+                mermaidElement.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+
+                if (scale > 1) {
+                container.classList.add('zoomed');
+                } else {
+                container.classList.remove('zoomed');
+                }
+
+                mermaidElement.style.cursor = isDragging ? 'grabbing' : 'grab';
+            }
+
+            if (zoomInBtn) {
+                zoomInBtn.addEventListener('click', () => {
+                scale = Math.min(scale * 1.25, 4);
+                updateTransform();
+                });
+            }
+
+            if (zoomOutBtn) {
+                zoomOutBtn.addEventListener('click', () => {
+                scale = Math.max(scale / 1.25, 0.3);
+                if (scale <= 1) {
+                    translateX = 0;
+                    translateY = 0;
+                }
+                updateTransform();
+                });
+            }
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                scale = 1;
+                translateX = 0;
+                translateY = 0;
+                updateTransform();
+                });
+            }
+
+            if (fullscreenBtn) {
+                fullscreenBtn.addEventListener('click', () => {
+                if (container.requestFullscreen) {
+                    container.requestFullscreen();
+                } else if (container.webkitRequestFullscreen) {
+                    container.webkitRequestFullscreen();
+                } else if (container.msRequestFullscreen) {
+                    container.msRequestFullscreen();
+                }
+                });
+            }
+
+            // Mouse Events
+            mermaidElement.addEventListener('mousedown', (e) => {
+                if (isTouch) return; // 如果是触摸设备，忽略鼠标事件
+
+                isDragging = true;
+                startX = e.clientX - translateX;
+                startY = e.clientY - translateY;
+                mermaidElement.style.cursor = 'grabbing';
+                updateTransform();
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (isDragging && !isTouch) {
+                translateX = e.clientX - startX;
+                translateY = e.clientY - startY;
+                updateTransform();
+                }
+            });
+
+            document.addEventListener('mouseup', () => {
+                if (isDragging && !isTouch) {
+                isDragging = false;
+                mermaidElement.style.cursor = 'grab';
+                updateTransform();
+                }
+            });
+
+            document.addEventListener('mouseleave', () => {
+                if (isDragging && !isTouch) {
+                isDragging = false;
+                mermaidElement.style.cursor = 'grab';
+                updateTransform();
+                }
+            });
+
+            // 获取两点之间的距离
+            function getTouchDistance(touch1, touch2) {
+                return Math.hypot(
+                touch2.clientX - touch1.clientX,
+                touch2.clientY - touch1.clientY
+                );
+            }
+
+            // Touch Events - 触摸事件处理
+            mermaidElement.addEventListener('touchstart', (e) => {
+                isTouch = true;
+                touchStartTime = Date.now();
+
+                if (e.touches.length === 1) {
+                // 单指拖动
+                isPinching = false;
+                isDragging = true;
+
+                const touch = e.touches[0];
+                startX = touch.clientX - translateX;
+                startY = touch.clientY - translateY;
+
+                } else if (e.touches.length === 2) {
+                // 双指缩放
+                isPinching = true;
+                isDragging = false;
+
+                const touch1 = e.touches[0];
+                const touch2 = e.touches[1];
+                initialDistance = getTouchDistance(touch1, touch2);
+                initialScale = scale;
+                }
+
+                e.preventDefault();
+            }, { passive: false });
+
+            mermaidElement.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 1 && isDragging && !isPinching) {
+                // 单指拖动
+                const touch = e.touches[0];
+                translateX = touch.clientX - startX;
+                translateY = touch.clientY - startY;
+                updateTransform();
+
+                } else if (e.touches.length === 2 && isPinching) {
+                // 双指缩放
+                const touch1 = e.touches[0];
+                const touch2 = e.touches[1];
+                const currentDistance = getTouchDistance(touch1, touch2);
+
+                if (initialDistance > 0) {
+                    const newScale = Math.min(Math.max(
+                    initialScale * (currentDistance / initialDistance),
+                    0.3
+                    ), 4);
+                    scale = newScale;
+                    updateTransform();
+                }
+                }
+
+                e.preventDefault();
+            }, { passive: false });
+
+            mermaidElement.addEventListener('touchend', (e) => {
+                // 重置状态
+                if (e.touches.length === 0) {
+                isDragging = false;
+                isPinching = false;
+                initialDistance = 0;
+
+                // 延迟重置isTouch，避免鼠标事件立即触发
+                setTimeout(() => {
+                    isTouch = false;
+                }, 100);
+                } else if (e.touches.length === 1 && isPinching) {
+                // 从双指变为单指，切换为拖动模式
+                isPinching = false;
+                isDragging = true;
+
+                const touch = e.touches[0];
+                startX = touch.clientX - translateX;
+                startY = touch.clientY - translateY;
+                }
+
+                updateTransform();
+            });
+
+            mermaidElement.addEventListener('touchcancel', (e) => {
+                isDragging = false;
+                isPinching = false;
+                initialDistance = 0;
+
+                setTimeout(() => {
+                isTouch = false;
+                }, 100);
+
+                updateTransform();
+            });
+
+            // Enhanced wheel zoom with better center point handling
+            container.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                const rect = container.getBoundingClientRect();
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const delta = e.deltaY > 0 ? 0.9 : 1.1;
+                const newScale = Math.min(Math.max(scale * delta, 0.3), 4);
+
+                // Adjust translation to zoom towards center
+                if (newScale !== scale) {
+                const scaleDiff = newScale / scale;
+                translateX = translateX * scaleDiff;
+                translateY = translateY * scaleDiff;
+                scale = newScale;
+
+                if (scale <= 1) {
+                    translateX = 0;
+                    translateY = 0;
+                }
+
+                updateTransform();
+                }
+            });
+
+            // Initialize display
+            updateTransform();
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Mermaid Controls
+            initializeMermaidControls();
+            
+            // Mobile TOC Toggle
+            const tocToggle = document.getElementById('toc-toggle');
+            const toc = document.getElementById('toc');
+            
+            if (tocToggle && toc) {
+                tocToggle.addEventListener('click', function() {
+                    toc.classList.toggle('hidden');
+                });
+            }
+            
+            // Close TOC when clicking outside on mobile
+            document.addEventListener('click', function(event) {
+                if (window.innerWidth < 768 && 
+                    !toc.classList.contains('hidden') && 
+                    !toc.contains(event.target) && 
+                    event.target !== tocToggle) {
+                    toc.classList.add('hidden');
+                }
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        
+                        // Close TOC on mobile after clicking
+                        if (window.innerWidth < 768) {
+                            toc.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+            
+            // Highlight active section in TOC
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('section[id]');
+                const navLinks = document.querySelectorAll('nav a[href^="#"]');
+                
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('text-primary', 'font-semibold');
+                    link.classList.add('hover:text-primary');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('text-primary', 'font-semibold');
+                        link.classList.remove('hover:text-primary');
+                    }
+                });
+            });
+        });
+    </script>
+  
+
+</body></html>
